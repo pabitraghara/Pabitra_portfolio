@@ -2,15 +2,29 @@ import React, { useState, useEffect } from "react";
 import { TfiMenuAlt } from "react-icons/tfi";
 import { IoMdClose } from "react-icons/io";
 import { FiSun, FiMoon } from "react-icons/fi";
+import { Link, NavLink } from "react-router-dom";
 import useTheme from "../hooks/useTheme";
+import { pages } from "../data/pagesData";
 
 const links = [
-  { href: "#about-me", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#project", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#resume", label: "CV" },
+  ...pages.map((p) => ({ to: p.path, label: p.label })),
+  { to: "/#resume", label: "CV", hash: true },
 ];
+
+// Page links highlight when active; the "/#resume" hash link never does.
+const navClass =
+  (hash) =>
+  ({ isActive }) =>
+    `px-3 py-2 rounded-full transition-colors ${
+      isActive && !hash
+        ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10"
+        : "hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70"
+    }`;
+
+const mobileNavClass =
+  (hash) =>
+  ({ isActive }) =>
+    isActive && !hash ? "text-indigo-500" : "";
 
 const ThemeToggle = ({ theme, onToggle }) => (
   <button
@@ -46,25 +60,22 @@ const Header = () => {
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <a
-            href="#"
+          <Link
+            to="/"
             className="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white"
           >
             <span className="text-indigo-500">&lt;</span>
             pabitra.ghara
             <span className="text-indigo-500"> /&gt;</span>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-2">
             <ul className="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300 mr-2">
               {links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="px-3 py-2 rounded-full hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
-                  >
+                <li key={link.to}>
+                  <NavLink to={link.to} className={navClass(link.hash)}>
                     {link.label}
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -99,15 +110,24 @@ const Header = () => {
 
           <ul className="flex flex-col items-center gap-6 text-slate-800 dark:text-white text-xl font-medium">
             <li>
-              <a href="#" onClick={() => setIsOpen(false)}>
+              <NavLink
+                to="/"
+                end
+                onClick={() => setIsOpen(false)}
+                className={mobileNavClass(false)}
+              >
                 Home
-              </a>
+              </NavLink>
             </li>
             {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={() => setIsOpen(false)}>
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  onClick={() => setIsOpen(false)}
+                  className={mobileNavClass(link.hash)}
+                >
                   {link.label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>

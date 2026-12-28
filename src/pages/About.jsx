@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import SectionHeading from "../layout/SectionHeading";
 import { FiBookOpen, FiBriefcase, FiCode, FiArrowUpRight } from "react-icons/fi";
 
@@ -121,12 +122,12 @@ const About = () => {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#skills"
+              <Link
+                to="/skills"
                 className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
               >
                 See all skills <FiArrowUpRight />
-              </a>
+              </Link>
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
