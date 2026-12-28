@@ -4,6 +4,7 @@ import { FaPhone } from "react-icons/fa6";
 import { FaLinkedin } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa6";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { openResume } from "../utils/resume";
 
 const socials = [
@@ -119,13 +120,13 @@ const Home = () => {
               <FiDownload />
               Download CV
             </button>
-            <a
-              href="#experience"
+            <Link
+              to="/experience"
               className="group inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 px-7 py-3.5 font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
             >
               View Experience
               <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center gap-3 justify-center lg:justify-start">
